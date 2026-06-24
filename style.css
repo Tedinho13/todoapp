@@ -1,0 +1,75 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --carmasine-color-1: #b11544;
+    --carmasine-color-2: #61314c;
+    --gray-color: #aaa;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: "Puritian", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(145deg, var(--carmasine-color-1), var(--carmasine-color-2));
+    height: 100vh;
+}
+
+.todoapp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    height: 90vh;
+    width: 90vw;
+    box-shadow: 0 0 0 2px rgba(0,0,0,.2);
+}
+
+.todoapp__form {
+    height: 10vh;
+}
+
+.todoapp__input {
+    color: var(--gray-color);
+}
+
+.todoapp__input, .btn-add {
+    font-size: 1.5rem;
+    padding: .5rem .8rem;
+    border: 1px solid var(--gray-color);
+}
+
+.todoapp__input:focus-visible, .btn-add:focus-visible {
+    outline: none;
+    outline: 1px solid #000;
+}
+
+.btn-add {
+    background-color: var(--carmasine-color-1);
+    color: #fff;
+    cursor: pointer;
+}
+
+.list {
+    margin-top: 2rem;
+    list-style: none;
+    font-family: "Puritian", sans-serif;
+}
+
+.list__item {
+    font-size: 1.4rem;
+}
+
+@media(min-width: 768px) {
+    html {
+        font-size: clamp(75%, 1.5vw, 105%);
+    }
+}
