@@ -4,10 +4,7 @@ const ul = document.querySelector(".list");
 const todoNav = document.querySelector(".todoapp__nav");
 const navItems = document.querySelectorAll(".nav__item");
 
-const state = {
-  todos: [], // [{ id, text, completed }]
-  filter: "all", // "all" | "active" | "completed"
-};
+import state from "./state.js";
 
 let taskID = 0;
 
@@ -76,6 +73,7 @@ function generateUI() {
     state.filter = "all";
     navItemsReset();
     document.querySelector(".nav__item").classList.add("nav__item--active");
+    ul.innerHTML = `<p class="list__empty-info">Brak zadań.</p>`;
   }
 
   let tasks;
@@ -91,11 +89,12 @@ function generateUI() {
   tasks.forEach((task, i) => {
     const date = new Date().toLocaleDateString();
     const li = document.createElement("li");
-    li.innerHTML =
-      `<input type="checkbox" class="check-box" ${task.completed ? "checked" : ""}></input>` +
-      `<span class="list__text ${task.completed ? "list__text--deleted" : ""}">${task.text}</span>` +
-      `<span class="list__date">${date}</span>` +
-      `<button class="btn list__button">Delete</button>`;
+    li.innerHTML = `<label class="list__label">
+        <input type="checkbox" class="check-box" ${task.completed ? "checked" : ""}></input>
+        <span class="list__text ${task.completed ? "list__text--deleted" : ""}">${task.text}</span>
+      </label> 
+      <span class="list__date">${date}</span>
+      <button class="btn list__button" aria-label="Delete task">Delete</button>`;
     li.className = "list__item";
     li.dataset.id = task.id;
     ul.append(li);

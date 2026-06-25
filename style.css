@@ -71,9 +71,7 @@ body {
 }
 
 .todoapp__nav {
-    display: flex;
-    flex-direction: row;
-    gap: 1.5rem;
+    
 
     background-color: var(--carmasine-color-3);
     padding: 0.5rem;
@@ -87,13 +85,20 @@ body {
         max-height .3s;
 }
 
+.nav__list {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    list-style: none;
+}
+
 .todoapp__nav.active {
     opacity: 1;
     max-height: 100px;
 }
 
 .nav__item {
-    padding: .4rem .6rem;
+    padding: .4rem .7rem;
     cursor: pointer;
     transition: .3s;
     font-size: 1.2rem;
@@ -110,20 +115,25 @@ body {
     list-style: none;
     font-family: "Roboto", sans-serif;
     min-width: 25%;
-    max-width: 90%;
+    max-width: 95%;
 }
 
 .check-box {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 1.3rem;
+    height: 1.3rem;
     margin-right: .5rem;
+}
+
+.list__label {
+    display: flex;
+    align-items: center;
 }
 
 .list__item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     margin: 1rem auto;
 }
 
@@ -132,7 +142,7 @@ body {
 }
 
 .list__date {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     margin: 0 .5rem;
     font-weight: 300;
 }
@@ -143,7 +153,13 @@ body {
 
 .list__button {
     padding: .3rem .6rem;
-    margin-left: .5rem;
+    margin-left: .6rem;
+    font-size: 1.3rem;
+}
+
+.list__empty-info {
+    font-size: 1.6rem;
+    color: var(--gray-color);
 }
 
 /* RESPONSYWNOŚĆ */
