@@ -6,15 +6,22 @@
     <title>Todoapp</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Puritan:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script defer src="js/script.js"></script>
 </head>
 <body>
     <div class="todoapp">
+        
         <form class="todoapp__form">
             <input class="todoapp__input" type="text">
-            <button class="btn btn-add">Dodaj</button>
+            <button class="btn btn-add">Add</button>
         </form>
+        <div class="todoapp__nav">
+            <div class="nav__item nav__item--active">All</div>
+            <div class="nav__item">Active</div>
+            <div class="nav__item">Finished</div>
+        </div>
         <ul class="list">
             <li class="list__item"></li>
         </ul>
