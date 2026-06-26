@@ -1,12 +1,14 @@
-const input = document.querySelector(".todoapp__input");
-const form = document.querySelector(".todoapp__form");
+const input = document.querySelector(".form__input");
+const form = document.querySelector(".form");
 const ul = document.querySelector(".list");
-const todoNav = document.querySelector(".todoapp__nav");
+const todoNav = document.querySelector(".nav");
 const navItems = document.querySelectorAll(".nav__item");
 
-import state from "./state.js";
+const listManagment = document.querySelector(".list-managment");
+const heading = document.querySelector(".todo-number");
+const tasksToDoAmount = document.querySelector(".number");
 
-let taskID = 0;
+import state from "./state.js";
 
 function init() {
   const stored = localStorage.getItem("tasks");
@@ -14,15 +16,18 @@ function init() {
 
   state.todos = data || [];
 
-  taskID =
-    state.todos.length > 0 ?
-      Math.max(...state.todos.map((task) => task.id)) + 1
-    : 0;
-
   generateUI();
 }
 
 init();
+
+const removeFinishedTasks = (e) => {
+  if (!e.target.classList.contains("btn--removeFinished")) return;
+  state.todos = state.todos.filter((task) => !task.completed);
+
+  localStorage.setItem("tasks", JSON.stringify(state.todos));
+  generateUI();
+};
 
 function navItemsReset() {
   navItems.forEach((item) => item.classList.remove("nav__item--active"));
@@ -34,26 +39,22 @@ const filterTasks = (e) => {
   navItemsReset();
   e.target.classList.add("nav__item--active");
 
-  state.filter = e.target.textContent.toLowerCase();
+  state.filter = e.target.dataset.filter;
 
   generateUI();
 };
 
 const editTask = (e) => {
-  if (e.target.classList.length === 0) return;
-
   if (e.target.classList.contains("list__button")) {
-    const id = Number(e.target.parentNode.dataset.id);
-    const taskID = state.todos.findIndex((task) => task.id === id);
+    const id = String(e.target.parentNode.dataset.id);
 
-    state.todos.splice(taskID, 1);
-
+    state.todos = state.todos.filter((task) => task.id !== id);
     localStorage.setItem("tasks", JSON.stringify(state.todos));
     generateUI();
   }
 
   if (e.target.classList.contains("check-box")) {
-    const id = Number(e.target.parentNode.dataset.id);
+    const id = String(e.target.closest(".list__item").dataset.id);
     const task = state.todos.find((task) => task.id === id);
 
     task.completed = e.target.checked;
@@ -68,12 +69,19 @@ function generateUI() {
 
   if (state.todos.length > 0) {
     todoNav.classList.add("active");
+    listManagment.classList.add("active");
+    heading.classList.add("active");
+    tasksToDoAmount.textContent = state.todos.filter(
+      (task) => task.completed === false,
+    ).length;
   } else {
     todoNav.classList.remove("active");
     state.filter = "all";
     navItemsReset();
     document.querySelector(".nav__item").classList.add("nav__item--active");
     ul.innerHTML = `<p class="list__empty-info">Brak zadań.</p>`;
+    listManagment.classList.remove("active");
+    heading.classList.remove("active");
   }
 
   let tasks;
@@ -84,34 +92,41 @@ function generateUI() {
     tasks = state.todos.filter((task) => task.completed === false);
   } else {
     tasks = state.todos.filter((task) => task.completed === true);
+    heading.classList.remove("active");
   }
 
-  tasks.forEach((task, i) => {
-    const date = new Date().toLocaleDateString();
+  tasks.forEach((task) => {
     const li = document.createElement("li");
     li.innerHTML = `<label class="list__label">
-        <input type="checkbox" class="check-box" ${task.completed ? "checked" : ""}></input>
+        <input type="checkbox" class="check-box" ${task.completed ? "checked" : ""}/>
         <span class="list__text ${task.completed ? "list__text--deleted" : ""}">${task.text}</span>
       </label> 
-      <span class="list__date">${date}</span>
+      <span class="list__date">${task.date}</span>
       <button class="btn list__button" aria-label="Delete task">Delete</button>`;
     li.className = "list__item";
     li.dataset.id = task.id;
     ul.append(li);
   });
+
+  console.log(state);
 }
 
 const addTask = (e) => {
   e.preventDefault();
   const taskValue = input.value.trim();
   if (!taskValue) return;
-  state.todos.push({ id: taskID, text: taskValue, completed: false });
+  state.todos.push({
+    id: crypto.randomUUID(),
+    text: taskValue,
+    completed: false,
+    date: new Date().toLocaleDateString(),
+  });
   localStorage.setItem("tasks", JSON.stringify(state.todos));
   input.value = "";
-  taskID++;
   generateUI();
 };
 
 form.addEventListener("submit", addTask);
 ul.addEventListener("click", editTask);
 todoNav.addEventListener("click", filterTasks);
+listManagment.addEventListener("click", removeFinishedTasks);

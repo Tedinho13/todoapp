@@ -13,20 +13,25 @@
 <body>
     <div class="todoapp">
         
-        <form class="todoapp__form">
-            <input class="todoapp__input" type="text">
-            <button class="btn btn-add" aria-label="Dodaj zadanie">Add</button>
+        <form class="form">
+            <input class="form__input" type="text">
+            <button class="btn btn--add" aria-label="Dodaj zadanie">Add</button>
         </form>
-        <nav class="todoapp__nav" aria-label="Filtry zadań">
+        <nav class="nav" aria-label="Filtry zadań">
             <ul class="nav__list">
-            <li class="nav__item nav__item--active">All</li>
-            <li class="nav__item">Active</li>
-            <li class="nav__item">Finished</li>
+            <li class="nav__item nav__item--active" data-filter="all">All</li>
+            <li class="nav__item" data-filter="active">Active</li>
+            <li class="nav__item" data-filter="finished">Finished</li>
             </ul>
         </nav>
+
+        <h1 class="todo-number">Liczba zadań do zrobienia: <span class="number">0</span></h1>
         <ul class="list">
            
         </ul>
+        <div class="list-managment">
+            <button class="btn btn--removeFinished" aria-label="Usuń zakończone">Usuń zakończone</button>
+        </div>
     </div>
 </body>
 </html>
